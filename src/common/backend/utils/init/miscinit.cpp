@@ -2109,19 +2109,34 @@ void initDssPath(char *dssdir)
     rc = snprintf_s(g_instance.datadir_cxt.tblspcDir, MAXPGPATH, MAXPGPATH - 1, "%s/pg_tblspc", dssdir);
     securec_check_ss(rc, "", "");
 
+#ifdef ENABLE_SS_MULTIWRITE
+    rc = snprintf_s(g_instance.datadir_cxt.clogDir, MAXPGPATH, MAXPGPATH - 1, "%s/pg_clog%d", dssdir,
+        g_instance.attr.attr_storage.dms_attr.instance_id);
+    securec_check_ss(rc, "", "");
+
+    rc = snprintf_s(g_instance.datadir_cxt.csnlogDir, MAXPGPATH, MAXPGPATH - 1, "%s/pg_csnlog%d", dssdir,
+    g_instance.attr.attr_storage.dms_attr.instance_id);
+    securec_check_ss(rc, "", "");
+
+    rc = snprintf_s(g_instance.datadir_cxt.multixactDir, MAXPGPATH, MAXPGPATH - 1, "%s/pg_multixact%d", dssdir,
+    g_instance.attr.attr_storage.dms_attr.instance_id);
+    securec_check_ss(rc, "", "");
+
+#else
     rc = snprintf_s(g_instance.datadir_cxt.clogDir, MAXPGPATH, MAXPGPATH - 1, "%s/pg_clog", dssdir);
     securec_check_ss(rc, "", "");
 
     rc = snprintf_s(g_instance.datadir_cxt.csnlogDir, MAXPGPATH, MAXPGPATH - 1, "%s/pg_csnlog", dssdir);
     securec_check_ss(rc, "", "");
 
+    rc = snprintf_s(g_instance.datadir_cxt.multixactDir, MAXPGPATH, MAXPGPATH - 1, "%s/pg_multixact", dssdir);
+    securec_check_ss(rc, "", "");
+#endif
+
     rc = snprintf_s(g_instance.datadir_cxt.serialDir, MAXPGPATH, MAXPGPATH - 1, "%s/pg_serial", dssdir);
     securec_check_ss(rc, "", "");
 
     rc = snprintf_s(g_instance.datadir_cxt.twophaseDir, MAXPGPATH, MAXPGPATH - 1, "%s/pg_twophase", dssdir);
-    securec_check_ss(rc, "", "");
-
-    rc = snprintf_s(g_instance.datadir_cxt.multixactDir, MAXPGPATH, MAXPGPATH - 1, "%s/pg_multixact", dssdir);
     securec_check_ss(rc, "", "");
 
     rc = snprintf_s(g_instance.datadir_cxt.xlogDir, MAXPGPATH, MAXPGPATH - 1, "%s/pg_xlog%d", dssdir,

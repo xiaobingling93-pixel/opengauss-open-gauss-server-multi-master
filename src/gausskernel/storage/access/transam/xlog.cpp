@@ -184,9 +184,13 @@
 #define MAX_PATH_LEN 1024
 #define MAX(A, B) ((B) > (A) ? (B) : (A))
 #define ENABLE_INCRE_CKPT g_instance.attr.attr_storage.enableIncrementalCheckpoint
+#ifndef ENABLE_SS_MULTIWRITE
 #define SS_STANDBY_INST_SKIP_SHARED_FILE (ENABLE_DSS && IsInitdb &&                               \
                                          g_instance.attr.attr_storage.dms_attr.instance_id !=     \
                                          g_instance.dms_cxt.SSReformerControl.primaryInstId)
+#else
+#define SS_STANDBY_INST_SKIP_SHARED_FILE false 
+#endif
 
 #define RecoveryFromDummyStandby() (t_thrd.postmaster_cxt.ReplConnArray[2] != NULL && IS_DN_DUMMY_STANDYS_MODE())
 

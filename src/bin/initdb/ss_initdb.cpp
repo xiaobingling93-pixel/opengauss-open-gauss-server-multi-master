@@ -42,17 +42,26 @@ static const char* ss_clusterdirs[] = {"+global",
                                        "+base",
                                        "+base/1",
                                        "+pg_tblspc",
+#ifndef ENABLE_SS_MULTIWRITE
                                        "+pg_clog",
                                        "+pg_csnlog",
                                        "+pg_multixact",
                                        "+pg_multixact/members",
                                        "+pg_multixact/offsets",
+#endif                                 
                                        "+pg_twophase",
                                        "+pg_serial",
                                        "+pg_replslot"};
 
 static const char* ss_instancedirs[] = {"+pg_xlog",
+#ifndef ENABLE_SS_MULTIWRITE
                                         "+pg_doublewrite"
+#else
+                                        "+pg_doublewrite",
+                                        "+pg_clog",
+                                        "+pg_csnlog",
+                                        "+pg_multixact"
+#endif
                                         };
 
 static const char* ss_instanceowndirs[] = {"base",
@@ -76,6 +85,11 @@ static const char* ss_instanceowndirs[] = {"base",
                                            "pg_snapshots"};
 
 static const char* ss_xlogsubdirs[] = {"archive_status"};
+
+#ifdef ENABLE_SS_MULTIWRITE
+static const char* ss_multixactsubdirs[] = {"members", "offsets"};
+#define SS_MULTIXACTSUBDIRS_NUM  ARRAY_NUM(ss_multixactsubdirs)
+#endif
 
 /* for ss dorado replication */
 static const char* ss_specialdirs[] = {"+pg_replication"};
@@ -402,7 +416,11 @@ void ss_createdir(const char **ss_dirs, int32 num, int32 node_id, const char *pg
         /* create suddirectory of pg_xlog/pg_multixact/pg_llog */
         if (is_dss && pg_strcasecmp(ss_dirs[i] + 1, "pg_xlog") == 0) {
             ss_makesubdir(path, ss_xlogsubdirs, SS_XLOGSUBIRS_NUM);
-        }
+#ifdef ENABLE_SS_MULTIWRITE            
+        } else if(is_dss && pg_strcasecmp(ss_dirs[i] + 1, "pg_multixact") == 0) {
+            ss_makesubdir(path, ss_multixactsubdirs, SS_MULTIXACTSUBDIRS_NUM);
+#endif
+         }
 
         FREE_AND_RESET(path);
         FREE_AND_RESET(link_path);

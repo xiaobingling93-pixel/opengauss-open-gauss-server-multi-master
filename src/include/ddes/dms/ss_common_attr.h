@@ -55,6 +55,7 @@
     (ENABLE_DMS && (g_instance.dms_cxt.SSReformInfo.in_reform == true) \
     && (g_instance.dms_cxt.SSReformInfo.dms_role != DMS_ROLE_REFORMER))
 
+#ifndef ENABLE_SS_MULTIWRITE
 #define SS_NORMAL_PRIMARY                                                  \
     (ENABLE_DMS && (g_instance.dms_cxt.SSClusterState == NODESTATE_NORMAL) \
     && (g_instance.dms_cxt.SSReformerControl.primaryInstId == SS_MY_INST_ID) \
@@ -65,9 +66,20 @@
     && (g_instance.dms_cxt.SSReformerControl.primaryInstId != SS_MY_INST_ID) \
     && (g_instance.dms_cxt.SSReformInfo.in_reform == false))
 
-#define SS_PRIMARY_MODE (SS_NORMAL_PRIMARY || SS_REFORM_REFORMER)
+#define SS_PRIMARY_MODE ((SS_NORMAL_PRIMARY || SS_REFORM_REFORMER))
 
-#define SS_STANDBY_MODE (SS_NORMAL_STANDBY || SS_REFORM_PARTNER)
+#define SS_STANDBY_MODE ((SS_NORMAL_STANDBY || SS_REFORM_PARTNER))
+#else
+#define SS_NORMAL_PRIMARY                                                  \
+    (ENABLE_DMS && (g_instance.dms_cxt.SSClusterState == NODESTATE_NORMAL) \
+    && (g_instance.dms_cxt.SSReformInfo.in_reform == false))
+
+#define SS_NORMAL_STANDBY false
+
+#define SS_PRIMARY_MODE SS_NORMAL_PRIMARY
+
+#define SS_STANDBY_MODE SS_NORMAL_STANDBY
+#endif
 
 #define SS_STANDBY_MODE_WITH_REMOTE_EXECUTE (SS_STANDBY_MODE && g_instance.attr.attr_sql.enableRemoteExcute)
 

@@ -858,6 +858,7 @@ enable_coverage
 enable_default_gcc
 enable_dtrace
 enable_gstrace
+enable_ss_multiwrite
 with_blocksize
 with_segsize
 with_wal_blocksize
@@ -1570,6 +1571,7 @@ Optional Features:
   --disable-float8-byval  disable float8 passed by value
   --enable-ccache         build with ccache reducing compile time
   --enable-lite-mode      generate the gauss product as lite mode
+  --enable-ss-multiwrite  generate the gauss product as shared-storage multiwrite 
 
 Optional Packages:
   --with-PACKAGE[=ARG]    use PACKAGE [ARG=yes]
@@ -3367,6 +3369,32 @@ if test "$with_openeuler_os" = yes; then
 cat >>confdefs.h <<\_ACEOF
 #define WITH_OPENEULER_OS 1
 _ACEOF
+
+fi
+
+# Check whether --enable-ss-multiwrite was given.
+if test "${enable_ss_multiwrite+set}" = set; then
+  enableval=$enable_ss_multiwrite;
+  case $enableval in
+    yes)
+
+cat >>confdefs.h <<\_ACEOF
+#define ENABLE_SS_MULTIWRITE 1
+_ACEOF
+
+      ;;
+    no)
+      :
+      ;;
+    *)
+      { { $as_echo "$as_me:$LINENO: error: no argument expected for --enable-ss-multiwrite option" >&5
+$as_echo "$as_me: error: no argument expected for --enable-ss-multiwrite option" >&2;}
+   { (exit 1); exit 1; }; }
+      ;;
+  esac
+
+else
+  enable_ss_multiwrite=no
 
 fi
 

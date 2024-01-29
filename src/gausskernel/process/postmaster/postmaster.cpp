@@ -3075,7 +3075,8 @@ int PostmasterMain(int argc, char* argv[])
         }
     }
 
-    if (SS_PRIMARY_MODE) {
+    // since dss metada don't support multiwrite, so we should make reform primary node as master
+    if (SS_PRIMARY_MODE && g_instance.dms_cxt.SSReformerControl.primaryInstId == SS_MY_INST_ID) {
         while (dss_set_server_status_wrapper() != GS_SUCCESS) {
             pg_usleep(REFORM_WAIT_LONG);
             ereport(WARNING, (errmodule(MOD_DMS),
