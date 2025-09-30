@@ -4,6 +4,7 @@
  *
  * Portions Copyright (c) 2020 Huawei Technologies Co.,Ltd.
  * Portions Copyright (c) 1996-2018, PostgreSQL Global Development Group
+ * Portions Copyright (c) 2015-2023, Postgres Professional
  *
  *-------------------------------------------------------------------------
  */
